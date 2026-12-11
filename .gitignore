@@ -1,0 +1,14 @@
+# Local private business data (never commit real bank details or invoices)
+data/
+billing.json
+register.json
+invoices/
+bank-exports/
+.env
+.env.*
+.DS_Store
+node_modules/
+
+.cache/
+dist/
+sgpay-output/

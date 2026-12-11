@@ -1,0 +1,64 @@
+{
+  "seller": {
+    "legalName": "Example Automation Pte. Ltd.",
+    "uen": "202000000A",
+    "address": [
+      "1 Sample Road, #01-01",
+      "Singapore 000001"
+    ],
+    "email": "billing@example.com",
+    "gstRegistered": false,
+    "gstNumber": "",
+    "gstNote": "No GST is charged. Example Automation Pte. Ltd. is not GST-registered."
+  },
+  "bank": {
+    "accountName": "EXAMPLE AUTOMATION PTE. LTD.",
+    "bankName": "Example Bank",
+    "accountNumber": "123-456789-001",
+    "accountType": "Business Account (SGD)",
+    "bankCode": "0000",
+    "branchCode": "001",
+    "swift": "EXMPSGSG",
+    "currency": "SGD"
+  },
+  "paynow": {
+    "uen": "202000000A"
+  },
+  "defaults": {
+    "termsDays": 30,
+    "currency": "SGD",
+    "prefix": "INV"
+  },
+  "clients": {
+    "demo-sme": {
+      "legalName": "Example Logistics Pte. Ltd.",
+      "uen": "201800000B",
+      "attention": "Operations Director",
+      "address": [
+        "2 Sample Street, #02-01",
+        "Singapore 000002"
+      ],
+      "requiresPO": false,
+      "defaultTermsDays": 7,
+      "billingType": "sme",
+      "matchNames": [
+        "EXAMPLE LOGISTICS"
+      ]
+    },
+    "demo-corp": {
+      "legalName": "Example Systems Pte. Ltd.",
+      "uen": "201500000C",
+      "attention": "Accounts Payable",
+      "address": [
+        "3 Sample Avenue",
+        "Singapore 000003"
+      ],
+      "requiresPO": true,
+      "defaultTermsDays": 30,
+      "billingType": "corporate",
+      "matchNames": [
+        "EXAMPLE SYSTEMS"
+      ]
+    }
+  }
+}

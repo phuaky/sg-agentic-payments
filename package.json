@@ -1,0 +1,54 @@
+{
+  "name": "sg-agentic-payments",
+  "version": "1.0.0",
+  "description": "Zero-dependency Singapore payments toolkit and MCP server: PayNow QR, Peppol / InvoiceNow lookup, PINT-SG invoice XML generator and validator, A4 invoices, and bank reconciliation.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "sgpay": "dist/cli.js",
+    "sgpay-mcp": "dist/mcp-server.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "playground/index.html",
+    "GUIDE.md",
+    "SKILL.md"
+  ],
+  "scripts": {
+    "sgpay": "bun src/cli.ts",
+    "mcp": "bun src/mcp-server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test ./tests",
+    "build": "bun scripts/build.ts && bun scripts/build-playground.ts",
+    "build:playground": "bun scripts/build-playground.ts",
+    "crosscheck": "bun scripts/crosscheck-official.mjs --full",
+    "check": "bun run typecheck && bun run test",
+    "prepack": "bun run build"
+  },
+  "keywords": [
+    "singapore",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "paynow",
+    "sgqr",
+    "emvco",
+    "peppol",
+    "invoicenow",
+    "pint-sg",
+    "ubl",
+    "iras",
+    "gst",
+    "e-invoicing",
+    "bank-reconciliation",
+    "claude-code"
+  ],
+  "devDependencies": {
+    "@types/bun": "1.3",
+    "typescript": "5.9"
+  }
+}

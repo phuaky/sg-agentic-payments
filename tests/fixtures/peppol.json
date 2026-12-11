@@ -1,0 +1,17 @@
+{
+  "201500000C": {
+    "name": "EXAMPLE BUYER PTE. LTD.",
+    "smp": "https://smp.example.com",
+    "documentTypes": [
+      "urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2::CreditNote##urn:peppol:pint:billing-1@sg-1::2.1",
+      "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:peppol:pint:billing-1@sg-1::2.1"
+    ]
+  },
+  "201800000B": {
+    "name": "EXAMPLE OLD FORMAT PTE. LTD.",
+    "smp": "https://smp.example.com",
+    "documentTypes": [
+      "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017#conformant#urn:fdc:peppol.eu:2017:poacc:billing:international:sg:3.0::2.1"
+    ]
+  }
+}

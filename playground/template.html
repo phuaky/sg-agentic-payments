@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free Singapore payment tools in one offline page: PayNow QR generator, InvoiceNow (PINT-SG) validator, and bank CSV reconciliation.">
+<title>Singapore payment tools: PayNow, InvoiceNow, bank matching</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23c4122f'/%3E%3Cpath d='M4 5h8M4 8h8M4 11h5' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E">
+<!-- Built by scripts/build-playground.ts. Edit playground/template.html, style.css, and app.ts, then run: bun run build:playground -->
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="mast wrap">
+  <a class="mark" href="#top" id="top"><i></i>sg-agentic-payments</a>
+  <nav aria-label="Tools"><a href="#paynow">PayNow QR</a><a href="#invoicenow">InvoiceNow check</a><a href="#bank">Bank match</a></nav>
+</header>
+
+<main class="wrap">
+  <div class="lead">
+    <h1>Singapore payment tools that show their working.</h1>
+    <p>Make a PayNow QR code. Check an InvoiceNow file. Match bank credits to invoices. This page has no server, so nothing that you type leaves your browser.</p>
+  </div>
+
+  <section id="paynow" aria-labelledby="h-paynow">
+    <div class="head"><h2 id="h-paynow">PayNow QR</h2><p>The payer scans the code. The company, the amount, and the invoice number are already set.</p></div>
+    <div class="paynow">
+      <form class="fields" id="pn-form" autocomplete="off">
+        <label>Company UEN<input id="pn-uen" class="num" value="202000000A" spellcheck="false" maxlength="14"></label>
+        <label>Payee name<input id="pn-name" value="Example Automation" maxlength="25"></label>
+        <label>Amount in SGD<input id="pn-amount" class="num" inputmode="decimal" value="2400.18"></label>
+        <label>Reference<input id="pn-ref" class="num" value="INV-2026-0042" spellcheck="false"></label>
+        <label class="check"><input type="checkbox" id="pn-edit"><span>Let the payer change the amount</span></label>
+        <p class="error" id="pn-error" role="alert" hidden></p>
+      </form>
+      <figure class="qr" id="pn-figure">
+        <div id="pn-qr" role="img" aria-label="PayNow QR code"></div>
+        <figcaption><span id="pn-caption"></span><span class="actions"><button type="button" id="pn-png">Save PNG</button><button type="button" id="pn-svg">Save SVG</button></span></figcaption>
+      </figure>
+      <div class="inspect">
+        <h3>What the code says</h3>
+        <p class="payload" id="pn-payload" aria-label="EMVCo payload"></p>
+        <table><thead><tr><th>Tag</th><th>Field</th><th>Value</th></tr></thead><tbody id="pn-fields"></tbody></table>
+        <button type="button" class="quiet" id="pn-copy">Copy payload</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="invoicenow" aria-labelledby="h-inv">
+    <div class="head"><h2 id="h-inv">InvoiceNow check</h2><p>Change a field, edit the XML, or paste your own file. Each finding shows the rule, the line, and the fix.</p></div>
+    <div class="invoice">
+      <form class="fields" id="iv-form" autocomplete="off">
+        <fieldset><legend>Seller</legend>
+          <label>Name<input id="iv-sname"></label>
+          <div class="pair"><label>UEN<input id="iv-suen" class="num" spellcheck="false"></label><label>GST number<input id="iv-sgst" class="num" spellcheck="false" placeholder="Not registered"></label></div>
+        </fieldset>
+        <fieldset><legend>Buyer</legend>
+          <label>Name<input id="iv-bname"></label>
+          <div class="pair"><label>UEN<input id="iv-buen" class="num" spellcheck="false"></label><label>PO number<input id="iv-po" class="num" spellcheck="false"></label></div>
+        </fieldset>
+        <fieldset><legend>Invoice</legend>
+          <label>Number<input id="iv-no" class="num" spellcheck="false"></label>
+          <div class="pair"><label>Date<input id="iv-date" type="date"></label><label>Due<input id="iv-due" type="date"></label></div>
+          <div id="iv-lines" class="lines"></div>
+        </fieldset>
+        <p class="error" id="iv-error" role="alert" hidden></p>
+        <div class="actions"><a id="iv-a4" class="button" target="_blank" rel="noopener">Open A4 invoice</a></div>
+      </form>
+
+      <div class="editor">
+        <div class="bar"><span>Break it</span><div class="chips" id="iv-break"></div></div>
+        <div class="code"><pre id="iv-gutter" aria-hidden="true"></pre><textarea id="iv-xml" wrap="off" spellcheck="false" aria-label="Invoice XML"></textarea></div>
+        <div class="bar end"><span id="iv-origin"></span><span class="actions"><button type="button" id="iv-copy">Copy XML</button><button type="button" id="iv-save">Save XML</button></span></div>
+      </div>
+
+      <div class="verdict" id="iv-verdict" data-state="pass">
+        <div class="result" aria-live="polite"><strong id="iv-state"></strong><span id="iv-summary"></span></div>
+        <dl id="iv-totals"></dl>
+        <ol id="iv-list"></ol>
+        <p class="note" id="iv-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bank" aria-labelledby="h-bank">
+    <div class="head"><h2 id="h-bank">Bank match</h2><p>A credit matches only when the amount is exact and the bank text names the invoice or the payer. A person checks the rest.</p></div>
+    <div class="bank">
+      <div class="inputs">
+        <div class="csv"><label for="bk-csv">Bank CSV export</label><textarea id="bk-csv" wrap="off" spellcheck="false"></textarea><div class="actions"><label class="button">Open CSV<input type="file" id="bk-file" accept=".csv,text/csv" hidden></label><button type="button" id="bk-reset">Reset sample</button></div></div>
+        <div class="open"><h3>Open invoices</h3><table><thead><tr><th>Invoice</th><th>Payer</th><th class="r">Due (SGD)</th></tr></thead><tbody id="bk-open"></tbody></table></div>
+      </div>
+      <div class="ledger">
+        <p class="tally" id="bk-tally" aria-live="polite"></p>
+        <p class="error" id="bk-error" role="alert" hidden></p>
+        <div id="bk-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agent" aria-labelledby="h-agent">
+    <div class="head"><h2 id="h-agent">Give the tools to your agent</h2><p>The same code runs as an MCP server for Claude Code, Cursor, and Codex. Six tools, no dependencies.</p></div>
+    <div class="snippet"><pre id="ag-code">claude mcp add sg-payments -- bun /path/to/sg-agentic-payments/src/mcp-server.ts</pre><button type="button" id="ag-copy">Copy</button></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Built by <a href="https://workflowlab.sg">WorkflowLab</a> (Singapore). Need automated 3-way PO / DO / supplier invoice verification? See <a href="https://workflowlab.sg/matchdesk">Matchdesk</a>.</p>
+  <p class="fine">MIT licence. All sample companies and UENs are made up. This page does not move money or send invoices. An accredited Access Point makes the final InvoiceNow check. Not affiliated with IRAS, IMDA, or ABS.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
