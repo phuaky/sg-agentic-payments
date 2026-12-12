@@ -4,7 +4,7 @@ Singapore payment tools for people and AI agents: PayNow QR codes, InvoiceNow e-
 
 ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-11211d) ![MIT licence](https://img.shields.io/badge/licence-MIT-07664c) ![0 runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-07664c) ![MCP server](https://img.shields.io/badge/MCP-6_tools-1c4f8a) ![PINT-SG 1.4.1](https://img.shields.io/badge/Peppol_PINT--SG-1.4.1-c4122f)
 
-**Try it with no install:** open [`playground/index.html`](./playground/index.html) in a browser. It is one offline file.
+**Try it with no install:** open the [live browser playground](https://phuaky.github.io/sg-agentic-payments/) (runs 100% in your browser, zero network requests), or open [`playground/index.html`](./playground/index.html) locally as one offline file.
 
 ## 30-second quickstart
 
