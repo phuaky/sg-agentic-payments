@@ -50,7 +50,7 @@ Run a **two-account stack** for **S$0/month**:
 
 *Check each bank's current fees and features before you decide. They change.*
 
-*Note on legacy banks:* Traditional accounts such as OCBC Business Growth cost S$10/month (S$120/year) after the first 2 months and lack self-serve SME APIs. OCBC is also discontinuing built-in InvoiceNow on OCBC Velocity on 15 March 2027. If you migrate off a legacy bank, open the new S$0 account first, wait for all open invoices to clear, move your UEN PayNow registration, and update client vendor records before closing the old account.
+*Note on legacy banks:* Traditional accounts such as OCBC Business Growth cost S$10/month (S$120/year) after the first 2 months, charge fall-below fees if the monthly average balance drops below the threshold (S$20/month below S$1,000 on OCBC Business Growth), and lack self-serve SME APIs. OCBC is also discontinuing built-in InvoiceNow on OCBC Velocity on 15 March 2027. However, if listed or mid-market buyers already have your local bank details on file, keeping that account for S$120/year avoids triggering formal vendor bank-change reviews across corporate AP teams. If you do migrate off a legacy bank, open the new S$0 account first, wait for all open invoices to clear, move your UEN PayNow registration, and update client vendor records before closing the old account.
 
 ### Published 2026 Singapore bank and gateway fees (verified Dec 2026)
 
@@ -116,7 +116,43 @@ Eliminate manual bank-portal logins with three layers:
 
 ---
 
-## 6. Frontier agentic payment rails (2026–2027)
+## 6. USD / SGD FX and multi-currency realities (first principles)
+
+Founders who bill in USD or pay USD software bills often hunt for a single "0% FX" account. No single venue in Singapore does all three jobs at once:
+
+| Venue | Receives corporate USD cleanly | Moves USD out free | Converts near spot |
+|---|---|---|---|
+| **Local Big-3 bank** (DBS, OCBC, UOB) | Yes | Only to another account at the same bank | No (typical spread ~`0.3%` hidden in the rate) |
+| **Airwallex** (`S$0/mo` Explore) | Yes (US/global local details) | Low/zero local rails | No (`0.40%` on major pairs; `0%` card FX fee) |
+| **Wise Business** (`S$99` one-time setup) | Yes (US/global local details; `US$6.11` per incoming USD wire) | Small transfer fee | Near-low (`~0.18%` to `0.23%`) |
+| **Revolut Business** (`S$0` to `S$417/mo`) | Yes | Plan-limited | Only inside a tight monthly cap (`0.6%` above cap on lower tiers) |
+| **Interactive Brokers (IBKR)** | **No** (own-name deposits only) | Yes (collects USD at DBS) | Yes (`0.2 bps`, min `US$2`), but 3 to 6 working days and account-lock risk if used only to convert and withdraw |
+
+### Why corporate buyers push back on non-bank USD accounts
+
+Nothing legally stops a listed company from paying a Singapore supplier's Wise or Airwallex USD account. In practice, corporate AP teams often reject or delay the switch for four reasons:
+
+1. **Vendor change controls:** Changing bank details requires formal sign-off, proof of account, and callback checks.
+2. **Fraud red flags:** A Singapore Pte. Ltd. asking to be paid into a US partner bank matches common invoice-fraud patterns.
+3. **Bank-only treasury rules:** Some corporate policies allow payouts only to licensed banks (fintech MPIs are payment institutions, not banks).
+4. **Higher payer fees:** Switching away from a local bank can turn a free domestic bank-to-bank USD transfer into an international wire with fees on both ends.
+
+### Match your FX setup to your actual volume
+
+Do not optimize the wrong leak:
+
+- **Small AI founders (under ~US$5,000/month in USD software and cloud spend):**
+  FX spread is small (`0.40%` on US$500 is US$2). The real leaks are **fall-below bank fees**, **~3% foreign-currency markups on local bank cards**, and **mixing personal cards with company expenses** (which forces you to reconstruct director capital contributions at year end).
+  **Simple fix:** Keep your local bank for customer receipts. Top up a `S$0` **Airwallex Explore** (or **Aspire**) virtual company card via FAST and move all USD software subscriptions onto it.
+- **High-volume USD B2B SMEs (S$100,000 to S$1,000,000+ tickets):**
+  Wiring USD out of a local bank to a fintech just to convert often loses money once outward wire fees apply (standard corporate outward USD wires can reach ~`S$260` with commission in lieu of exchange; accounts such as DBS Business Multi-Currency Account reduce outward wires to a flat `S$30`).
+  **Better levers:** Keep corporate USD receipts at your local bank, negotiate a rate directly with your bank's FX desk on large tickets (using Wise's published `~0.18%` rate as a reference), and move idle USD out of a `0%` current account into short-term USD fixed deposits or Treasury bills.
+
+*Note on Singapore holding limits:* The `S$20,000` e-wallet holding cap under MAS rules applies to personal accounts, not registered business accounts.
+
+---
+
+## 7. Frontier agentic payment rails (2026–2027)
 
 Global protocols are emerging for autonomous machine-to-machine spend:
 
@@ -127,7 +163,7 @@ Global protocols are emerging for autonomous machine-to-machine spend:
 
 ---
 
-## 7. Operational safety checklist for AI agents
+## 8. Operational safety checklist for AI agents
 
 Follow these five rules when an AI agent manages billing files:
 
